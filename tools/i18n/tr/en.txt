@@ -418,3 +418,4 @@
 418	The new website is live!!
 419	See now
 420	The mountain god doesn't care for prayers. It wants only a price.
+421	Character Card
