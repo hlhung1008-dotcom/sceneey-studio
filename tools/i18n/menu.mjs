@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const [lang, p, out] = process.argv.slice(2);
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const page = await b.newPage(); const mob = p.startsWith('/m');
+await page.setViewport(mob ? { width: 390, height: 844, isMobile: true, hasTouch: true } : { width: 1440, height: 900 });
+await page.evaluateOnNewDocument((l) => localStorage.setItem('sv-lang', l), lang);
+await page.goto('http://localhost:8787' + p + '?stay', { waitUntil: 'networkidle0' }).catch(() => {});
+await new Promise(r => setTimeout(r, 2000));
+await page.click('.svl-btn'); await new Promise(r => setTimeout(r, 600));
+await page.screenshot({ path: out, type: 'jpeg', quality: 70, clip: mob ? { x: 0, y: 0, width: 390, height: 420 } : { x: 900, y: 0, width: 540, height: 400 } });
+await b.close();

@@ -1,0 +1,420 @@
+0	Summer 2026
+1	White Day 2026
+2	2050・Alien
+3	30K Celebration Art!!
+4	40K Celebration Art!!
+5	4–12 characters. You'll use it later to open your whisper and Sceneey's reply
+6	AIRP creator, mostly making characters on Caveduck.
+7	ARMENTARY: Armentaries & Contracts
+8	ARMENTARY: Armentaries & Contracts (mobile)
+9	ARMENTARY: Armentaries & Contracts — see the overview
+10	ARMENTARY｜Armentaries & Contracts
+11	Caveduck Traditional Chinese New Year Contest · Grand Prize
+12	Echo Senior Officer
+13	Echo Black Market Boss
+14	Elemental
+15	Flesh
+16	Forge
+17	LN (Lorn)
+18	Language
+19	MAROPLIS: Utopia
+20	MAROPLIS: Utopia (mobile)
+21	MAROPLIS: Utopia — see the overview
+22	MAROPLIS｜Utopia
+23	Mind
+24	Nīlus Custom Android
+25	Oromthal — "Homeland of the Saints"
+26	Sceneey Characters (mobile)
+27	Sceneey Gallery (mobile)
+28	Sceneey News (mobile)
+29	Sceneey Q&A (mobile)
+30	Sceneey Story (mobile)
+31	Sceneey World (mobile)
+32	Sceneey News
+33	Sceneey's bunny-eared character holding a paintbrush
+34	Sceneey Home (mobile)
+35	Sceneey's Studio
+36	Sceneey's Studio's new website is live
+37	Sceneey's Studio home
+38	WUJIE: The Five Realms
+39	WUJIE: The Five Realms (mobile)
+40	WUJIE: The Five Realms — see the overview
+41	| Secrets & Behind the Scenes
+42	・Last updated
+43	Seven continents and the deep sea
+44	The demonic abyss beneath the Three Realms, source of the "Sky Breach" two thousand years ago.
+45	Previous image
+46	Previous page
+47	Ancient × Modern
+48	Next image
+49	Next page
+50	It's faster if I carry you down the mountain.
+51	The Summer It Snowed - 1
+53	No sign-up needed. Please don't leave personal details such as email or phone numbers.
+54	World overview
+55	The seat of power, where nobles and the great guilds hold the Armentaries.
+56	Worlds
+57	About the worlds
+58	Quick guide to the worlds
+59	World: ruins in a thunderstorm
+60	When a master dies, their Armentary dies too. Only by changing hands and forming a new contract at the very moment of the master's death can it escape that end.
+61	Nine Heavens
+62	Nine Heavens・Immortal Realm・Great Wilds・Mortal Realm・Nine Netherworlds
+63	Above the Nine Heavens, below the Nine Netherworlds.
+64	Nine Netherworlds
+65	The demonic miasma of the Nine Netherworlds broke loose and tore open the sky. The Heavenly River poured down, and not even the gods of the Immortal Court could close the rift.
+66	Some Armentaries refuse to form a contract at all, choosing to live with a limited lifespan until they fade away.
+67	The Five Realms
+68	The Five Realms｜The Five Realms
+69	Jing
+70	Humanoid・Weapon in hand
+71	Mortal Realm
+72	Human
+73	Three forms: human, humanoid wielding a weapon, and full weapon
+74	Three forms: human, weapon, and humanoid wielding a weapon
+75	A world of many races where humans form contracts with Armentaries to stand against elves, beastfolk, dragons and demons. Armentaries are special beings with three forms: they can live as people or become weapons. A contract with a master keeps their life and their edge; an Armentary without a master will slowly wither with the years.
+76	Human form
+77	A continent where humans form contracts with three-form "Armentaries," living alongside elves, beastfolk, dragons and demons.
+78	Immortal Realm
+79	Bound in the name of a contract, we call them "Armentaries."
+80	A land of active volcanoes and floating islands where dragons sleep, rarely touched by the affairs of the world.
+81	Artwork viewer
+82	You are the undercover instructor of a troubled magical-boy squad.
+83	You are Emmett's most beloved little kitten ♡
+84	By world
+85	By tag
+86	Keeps a human shape and fights with the weapon it conjures in its own hand. It can move and decide for itself, but is weaker than the full weapon form unlocked by a contract.
+87	They believe the Twin Gods created the Armentaries and bound them to humans by contract to destroy the demons of the world.
+88	Xianxia
+89	The Immortal Court, made of immortals who ascended through cultivation, sets the laws of Heaven and patrols the Three Realms.
+90	H
+91	Hypocrite-ZL7893
+92	Rumor has it the Church holds a forbidden branch of Flesh magic, and even secretly researches "artificial Armentaries" made by magic…
+93	Legend says the furnace at its deepest point can devour powerful souls and give birth to top-tier Armentaries beyond SS rank. The Church calls it the holy "Homeland of the Saints."
+94	C
+95	Claymore
+96	Bunny-eared character design sheet
+97	The write-up is on its way. Stay tuned.
+98	Search all articles
+99	Search all articles: titles, text, characters, worlds…
+100	All
+101	Announcement
+102	Guild ranks from strongest to weakest: SS・S・A・B・C・D
+103	Other worlds
+104	The Lord of the Frostbound Temple gave their own body to mend the sky. The heavens closed, and that god never returned.
+105	Pages
+106	Categories
+107	Switch to mobile view
+108	Switch to desktop view
+109	Why I started
+110	Go to Armentary
+111	Go to Maroplis
+112	Go to Wujie
+113	Factions
+114	Anonymous
+115	Collaborations
+116	Characters from the same world
+117	Shared Fate
+118	Good at forgetting
+119	Young man in a silver-haired military uniform, glancing back
+120	Images
+121	Released my first character on Caveduck
+122	Play on Caveduck
+123	It builds churches all over the world and spreads knowledge of the Armentaries. People in remote towns mostly learn about the outside world through Sunday services, the Church Daily and traveling missionaries.
+124	An organization doing secret research in the Cloud Tier, and the origin of the "custom" androids.
+125	Underground black market
+126	Underground black market Echo (Fringe Tier), Cloud Tier research institute Nīlus (Cloud Tier)
+127	Emmett
+128	Elenoa Continent
+129	The lawless edge of the city, birthplace of black tech and the black market.
+130	City tiers
+131	Core Tier
+132	Tadaros
+133	Lifespan
+134	Great Wilds
+135	When heaven and earth first parted, the clear rose and the murky sank. In the age of antiquity the world was divided into Five Realms: the Nine Heavens, the Immortal Realm, the Great Wilds, the Mortal Realm and the Nine Netherworlds. Ancient myth meets modern Taiwan.
+136	Sky Breach
+137	The Sky Breach Scroll
+138	Contract
+139	A contract extends an Armentary's life and unlocks its strongest form, the full weapon form.
+140	A contract can only be formed through intimacy, willingly and with the consent of both sides. If there is only form and no true heart, the contract will not take hold.
+141	Oma Calendar
+142	Oromthal
+143	Female
+144	Mother, let your children take care of you.
+145	Ji Yun
+146	Full weapon form
+147	Official invitation ・ Mother's Day event character
+148	Official invitation・Mother's Day project
+149	The Sealed Temple
+150	An upper city kept alive by a sealed dome and artificial climate; home of the ruling and capital classes.
+151	Not yet revealed
+152	Unrevealed character
+153	Mountain Occult
+154	Master… I want to stuff all of this inside.
+155	Illusion and charm. Common among high-level monsters; it can shatter an opponent's will.
+156	Right
+157	Left
+158	Admin
+159	Award winners
+160	Dragonos
+161	The utterly hopeless summer on Mount Qingzu
+162	Gender
+163	A nasty-tempered childhood friend who's an actor.
+164	Whisper (only Sceneey can see it)
+165	Questions you want to ask, things you want to say: leave them here.
+166	Sense
+167	Taken hostage by the black market boss.
+168	Bunny plush wearing a ruffled headpiece
+169	Tier・Fringe Tier
+170	Tier・Cloud Tier
+171	Mobile
+172	No matching images
+173	No matching articles
+174	An ancient beast who sees its master as a delicacy.
+175	Refusal
+176	Bunny-eared character holding a paintbrush
+177	Sort by
+178	Search the gallery
+179	Search keywords, characters, tags…
+180	An alien observer with two tails.
+181	Fuck, shut up.
+182	Serving as a Caveduck brand ambassador
+183	Hide overview
+184	Enlarge
+185	Church & State
+186	Story
+187	The story is on its way. Stay tuned.
+188	The world where the story happens
+189	Story opening
+190	Story: a figure lying in a flower gift box
+191	The Church
+192	Doctrine
+193	Sliya
+194	See You Next Year
+195	Hoshifuru
+196	Nickname
+197	Calendar
+198	More filters: character・type・gender・tag
+199	More filters: type・gender・tag
+200	Update log
+201	Up to 20 characters
+202	Up to 300 characters
+203	Last updated
+204	Newest
+205	Latest announcement
+206	most beautiful feelings
+207	Oldest
+208	L
+209	Lynn
+210	Lin Yuheng's Monologue
+211	Alternate ancient times
+212	View password
+213	The forest kingdom. It rejects outside industry and despises the overuse of Armentaries.
+214	Icy plains and grasslands of the far north, where physical strength and shamanic faith are revered.
+215	Tags
+216	Simulator
+217	Taowu
+218	Welcome to Hezhe Cram School.
+219	Bunny-eared character making a V sign
+220	A male android who will always keep a mother's love.
+221	Woof woof. How about you bark twice for me first?
+222	A utopian planet without suffering.
+223	Healing and curses. The Church holds some of its forbidden branches.
+224	Faos Continent
+225	Faos Continent・Southwestern frontier
+226	The glittering cities of Faos, with a strict contract system. Here nobles and the great guilds control Armentary rankings, and the guilds run academies that train "contract adventurers."
+227	Events
+228	Chaos
+229	Z
+230	Zed
+231	T
+232	Taolie
+233	Fire, water, wind, earth. The most common magic and the foundation of most adventurers.
+234	Grayvein Tier
+235	Utopia
+236	An Armentary without a master begins to weaken after about forty and eventually dies.
+237	Masterless Armentaries weaken after about forty
+238	Ungoverned・Creatures of the abyss
+239	No gender
+240	Scorched earth and thunder marshes, overrun by fierce beasts; home of the Four Ancient Fiends.
+241	Daddy, do you need your daughter to help sharpen your blade?
+242	Standalone stories
+243	Standalone characters
+244	Beastfolk
+245	Modern・Countryside New Year
+246	Modern・Cram school
+247	Modern・Esports
+248	Modern・High school best friends
+249	The Valeria Royal Family
+250	Valka Continent
+251	Led by the Pope and spread across the world, the Church of the Twin Gods is the largest faith in this world. Together with the royal family and nobles it rules the Faos Continent, and for most people it is their only window onto the "Armentaries."
+252	Male
+253	Messages
+254	Messages appear after Sceneey has read them ♡
+255	Message board
+256	Message wall
+257	Characters
+258	White Day~
+259	Related articles
+260	See more
+261	Whetting
+262	Shared on social media
+263	Social links
+264	Armentary
+265	Armentary・Greatsword
+266	Armentary・Staff
+267	The Armentary loses its human form entirely and keeps only the shape of a weapon. It cannot move on its own and can only be wielded by its contract master as a pure tool, yet this is its most powerful form.
+268	Armentaries cannot become pregnant, and are often hoarded by the nobility as tools.
+269	The three forms of an Armentary
+270	Armentaries & Contracts
+271	The temple has been sealed ever since. The green plum grove behind it still bears fruit every year, with no one to pick it.
+272	The summit of the divine realm, home of the born gods. In the snowy north pole stand the Frostbound Temple and the green plum grove.
+273	Taboo
+274	Forbidden arts
+275	A planet where technology reached its peak while the environment collapsed. The city sinks from the Cloud Tier all the way down to the Core Tier: an absolute hierarchy with no gods.
+276	Secret settings
+277	Secret settings and behind-the-scenes notes are on their way. Stay tuned.
+278	Seventh Squad Training Program
+279	Waiting for someone who can see that I exist.
+280	Elves
+281	Recording the world's
+282	Scorched land that never sees the sun; the birthplace of most dungeon monsters and demons.
+283	The human empire that rules the Faos Continent. The Valeria royal family and the Church of the Twin Gods jointly control this land, and most top-tier SS and S rank Armentaries end up in the hands of the crown and the nobility.
+284	Maintenance
+285	The industrial relay zone that keeps the city running; information trading and mechanical augmentation thrive here.
+286	Site navigation
+287	Binding
+288	Once bound by contract, an Armentary must regularly be "whetted" through intimacy to keep its edge.
+289	Once bound, the master can sense where the Armentary is and speak with it mind to mind; the Armentary must obey its contract master.
+290	Traditional Chinese New Year Contest · Grand Prize
+291	and the unforgettable.
+292	Looks no different from an ordinary person and can live, work and talk among people. Most of the time an Armentary stays by its master's side in this form.
+293	Highly attuned to Armentaries, boosting the power of their weapon form.
+294	Stage
+295	A figure in a flower gift box
+296	Behind the scenes
+297	Thornberry Town
+298	Ruffled bunny plush
+299	The scent of berries draws flocks of migrating birds and small spirit beasts, giving the forest's edge a rich and unique ecosystem. The townsfolk are simple people who mostly learn about the outside world through the Church Daily and traveling missionaries.
+300	Leia
+301	Grey
+302	Cangling
+303	A black market website hidden in the Fringe Tier. A criminal organization in the eyes of the authorities, an unofficial welfare service in the eyes of the underclass.
+304	Gallery
+305	Gallery: bunny-eared character design sheet
+306	Snow of Sucheng
+307	On the surface it rules alongside the crown and preaches the sanctity of contracts; in secret it wrestles with royal power, its influence growing by the day.
+308	The nine-tailed fox senior disciple whose secret I discovered.
+309	A remote town embraced by dense mixed forest, with wild berries in every season: blueberries and raspberries in summer, sloes and elderberries in autumn, and hardy ice berries even after the winter snow melts.
+310	A sealed-off zone seen as the source of pollution; a slum ravaged by electromagnetic storms.
+311	A lost land torn apart by ancient magic, home of the great dungeon Oromthal.
+312	The Forgotten Ghost - 2
+313	Mending the Sky
+314	Western fantasy
+315	A deep-sea nation covering nearly half the planet, with its own deep-sea Armentary system.
+316	Character
+317	Character files
+318	A public archive of character files and worlds.
+319	Character: young man in a silver-haired military uniform, glancing back
+320	Xu Huan
+321	Please remember this password, and don't reuse a password from another site.
+322	Currency
+323	Celebration art・Event art
+324	Loading
+325	Loading…
+326	Near future・Beastfolk PC
+327	Send message
+328	No news in this category yet.
+329	The world this character lives in
+330	The Day I Met You - 3
+331	A remote town far from the big cities. Its simple folk know almost nothing about Armentaries.
+332	Menu
+333	Fringe Tier
+334	Urban fantasy
+335	Key locations
+336	Goldfish
+337	Townsfolk usually hear news from the big cities and about Armentaries only through Sunday services or the Church Daily. That is exactly why it's the best hiding place for anyone who wants to get away from the city's turmoil.
+338	First Edge
+339	Guan Cheng'en's Monologue
+340	Close
+341	Close overview
+342	Close announcement
+343	Asteria Continent
+344	The legendary great dungeon in the depths of Asteria, known to be over a hundred floors deep. It has a vast will of its own, reshaping its terrain in real time with Mind and Flesh magic, reflecting and devouring the desires and fears of intruders.
+345	Abyss Deep
+346	Ayin
+347	Tier
+348	Random
+349	Faith of the Twin Gods
+350	Cloud Tier
+351	Cloud Tier・Grayvein Tier・Fringe Tier・Core Tier
+352	Cloud Tier Research Institute
+353	Ruined city in a thunderstorm
+354	The realm of mortals, thin in spiritual energy; neither immortals nor fierce beasts may enter at will.
+355	Soul Swap
+356	Soul Swap!!
+357	My best friends, all swapped souls.
+358	Default order
+359	Type
+360	Taotie
+361	Home
+362	The eve of senior-year graduation, in front of the Matchmaker Temple
+363	Demons
+364	Magic systems
+365	Merfolk・Sea monsters
+366	Caveduck brand ambassador
+367	Dragons
+368	🎉 Sceneey Thank-You Event (November)
+369	Locked reply
+370	Save reply
+371	Delete
+372	Cancel
+373	That password isn't right
+374	Sent! It will appear below once it's approved ♡
+375	Pending review
+376	Whisper
+377	Open
+378	Portrait coming soon
+379	Character secrets & behind the scenes
+380	???
+381	Reply
+382	Enter the view password
+383	Enter the password you set when posting
+384	View this post
+385	Q&A messages
+386	The all-new Sceneey's Studio is officially live! This is where I'll collect character files, worlds and my work, and future updates and news will be announced here too.
+387	Reply
+388	Your custom mother has been delivered
+389	A whisper needs a view password of 4–12 characters
+390	Story not found
+391	Please fill in both your nickname and your message
+392	No messages yet.
+393	Social
+394	Couldn't load the site content:
+395	The connection seems to be acting up. Please try again later
+396	Send
+397	You can't edit it after sending. Only Sceneey can see a whisper; open it later with the password you set.
+398	You can't edit it after sending. It will be shown here once Sceneey has read it.
+399	This is a whisper (Sceneey has replied). Enter the password to read it
+400	This is a whisper. Enter the password to read it
+401	This story may have been removed.
+402	No messages yet. Be the first ♡
+403	Preview mode
+404	Preview mode: showing content not yet saved in the admin page
+405	(This character is currently hidden)
+406	Send this whisper?
+407	Send this message?
+408	Modern・Taipei
+409	Near-future beastfolk
+410	More filters:
+411	You're posting too fast. Please wait 30 seconds and try again
+412	Nickname: up to 20 characters
+413	Message: up to 300 characters
+414	A whisper's password must be 4–12 characters
+415	Too many messages are waiting for review right now. Please come back later
+416	Something went wrong on the server. Please try again later
+417	- 2026/11/13 Updated the message wall
+418	The new website is live!!
+419	See now
+420	The mountain god doesn't care for prayers. It wants only a price.
