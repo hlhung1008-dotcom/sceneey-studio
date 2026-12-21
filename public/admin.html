@@ -218,12 +218,55 @@ $('pw').onkeydown = function (e) { if (e.key === 'Enter') $('pwgo').click(); };
 // ---------- images ----------
 async function shrink(file, max) {
   var bmp = await createImageBitmap(file); var s = Math.min(1, max / Math.max(bmp.width, bmp.height));
-  var c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  var c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); { var cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(bmp, 0, 0, c.width, c.height); /* strip hidden data (NovelAI stealth metadata lives in the alpha channel's lowest bit) */ var px = cx.getImageData(0, 0, c.width, c.height), d = px.data; for (var i = 3; i < d.length; i += 4) d[i] = d[i] >= 254 ? 255 : d[i] & 254; cx.putImageData(px, 0, 0); }
   var blob = null; for (var q of [0.86, 0.75, 0.62, 0.5]) { blob = await new Promise(function (r) { c.toBlob(r, 'image/webp', q); }); if (!blob || blob.type !== 'image/webp') blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', q + 0.02); }); if (blob.size < 1700000) break; }
   var data = await new Promise(function (r) { var fr = new FileReader(); fr.onload = function () { r(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob); });
   return { type: blob.type, data: data };
 }
 async function upload(file, max) { var im = await shrink(file, max); var d = await call({ action: 'upload', type: im.type, data: im.data }); return d.src; }
+// ---------- one-time cleanup: strip hidden data (NovelAI prompt, EXIF…) from images uploaded before it was automatic ----------
+// Opaque WebP: drop the alpha/EXIF/XMP chunks byte-for-byte, so the picture itself is untouched. Anything else that
+// carries hidden data is redrawn with the alpha channel's lowest bit cleared and re-encoded.
+function riffChunks(u) {
+  var s4 = function (p) { return String.fromCharCode(u[p], u[p + 1], u[p + 2], u[p + 3]); };
+  if (u.length < 20 || s4(0) !== 'RIFF' || s4(8) !== 'WEBP') return null;
+  var out = [], p = 12; while (p + 8 <= u.length) { var n = (u[p + 4] | u[p + 5] << 8 | u[p + 6] << 16 | u[p + 7] << 24) >>> 0, e = Math.min(u.length, p + 8 + n + (n & 1)); out.push({ cc: s4(p), s: p, e: e }); p = e; }
+  return out;
+}
+function pngHasText(u) { for (var p = 8; p + 8 <= u.length;) { var n = (u[p] << 24 | u[p + 1] << 16 | u[p + 2] << 8 | u[p + 3]) >>> 0, cc = String.fromCharCode(u[p + 4], u[p + 5], u[p + 6], u[p + 7]); if (/^(tEXt|iTXt|zTXt|eXIf)$/.test(cc)) return true; if (cc === 'IEND') break; p += 12 + n; } return false; }
+function jpegStrip(u) { // drop APP1 (EXIF/XMP), APP3–APP15 and comments; keep APP0 (JFIF) and APP2 (color profile)
+  if (u[0] !== 0xFF || u[1] !== 0xD8) return null; var keep = [u.subarray(0, 2)], p = 2, cut = false;
+  while (p + 4 <= u.length && u[p] === 0xFF) { var mk = u[p + 1]; if (mk === 0xDA) break; var n = u[p + 2] << 8 | u[p + 3];
+    if (mk === 0xE1 || mk === 0xFE || (mk >= 0xE3 && mk <= 0xEF)) cut = true; else keep.push(u.subarray(p, p + 2 + n)); p += 2 + n; }
+  if (!cut) return null; keep.push(u.subarray(p)); return new Blob(keep, { type: 'image/jpeg' });
+}
+async function scrubOne(id, type) {
+  var u = new Uint8Array(await (await fetch('/api/media/' + id, { cache: 'no-store' })).arrayBuffer());
+  var bmp = await createImageBitmap(new Blob([u], { type: type }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  var c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; var cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(bmp, 0, 0);
+  var px = cx.getImageData(0, 0, c.width, c.height), d = px.data, opaque = true, lsb = false;
+  for (var i = 3; i < d.length; i += 4) { var a = d[i]; if (a < 254) { opaque = false; if (a & 1) lsb = true; } else if (a === 254) lsb = true; }
+  var out = null;
+  if (type === 'image/jpeg') out = jpegStrip(u);
+  else if (type === 'image/webp') { var ch = riffChunks(u) || [], bad = ch.filter(function (x) { return /^(ALPH|EXIF|XMP )$/.test(x.cc); });
+    if (opaque && !ch.some(function (x) { return x.cc === 'VP8L'; })) {
+      if (bad.length) { var parts = ch.filter(function (x) { return bad.indexOf(x) < 0; }).map(function (x) { var b = u.slice(x.s, x.e); if (x.cc === 'VP8X') b[8] &= ~(0x10 | 0x08 | 0x04); return b; }), sz = 4 + parts.reduce(function (t, b) { return t + b.length; }, 0);
+        out = new Blob([new Uint8Array([82, 73, 70, 70, sz & 255, sz >> 8 & 255, sz >> 16 & 255, sz >>> 24]), new Uint8Array([87, 69, 66, 80])].concat(parts), { type: 'image/webp' }); }
+    } else if (lsb || bad.some(function (x) { return x.cc !== 'ALPH'; })) out = 'redraw';
+  } else if (type === 'image/png' && (lsb || pngHasText(u))) out = 'redraw';
+  if (out === 'redraw') { for (var j = 3; j < d.length; j += 4) d[j] = d[j] >= 254 ? 255 : d[j] & 254; cx.putImageData(px, 0, 0);
+    out = await new Promise(function (r) { c.toBlob(r, type === 'image/png' ? 'image/png' : 'image/webp', 0.9); }); }
+  if (!out) return false;
+  var data = await new Promise(function (r) { var fr = new FileReader(); fr.onload = function () { r(String(fr.result).split(',')[1]); }; fr.readAsDataURL(out); });
+  await call({ action: 'media_replace', id: id, type: out.type, data: data }); return true;
+}
+async function scrubAll(btn) {
+  if (!(await ask('清除舊圖片的隱藏資料？', '會檢查所有上傳過的圖片，把 NovelAI 提示詞、EXIF 這類藏在圖裡的資料拿掉，畫面不會變。大約要一兩分鐘，期間請不要關閉頁面。', '開始清除'))) return;
+  btn.disabled = true; var list = (await call({ action: 'media_list' })).data, done = 0, fixed = 0, fail = [];
+  for (var m of list) { msg('檢查中… ' + (++done) + ' / ' + list.length + '（已清除 ' + fixed + ' 張）');
+    try { if (await scrubOne(m.id, m.type)) fixed++; } catch (e) { fail.push(m.id); } }
+  btn.disabled = false; msg('完成：檢查 ' + list.length + ' 張，清除 ' + fixed + ' 張' + (fail.length ? '，' + fail.length + ' 張失敗（' + fail.join(', ') + '）' : ''), fail.length ? 'err' : '');
+}
 
 
 async function gb(body) {
@@ -323,7 +366,7 @@ function gTags(g) { return (g.chars || []).map(function (id) { var n = chName(id
 function addSel(i) { return '<select class="in" data-gadd="' + i + '" style="padding:6px 8px;font-size:12.5px"><option value="">＋ 加標籤…</option><optgroup label="角色">' + CH.filter(function (c) { return !c.soon; }).map(function (c) { return '<option value="c:' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</optgroup>' +
   '<optgroup label="世界觀">' + TAGS.filter(function (t) { return t.kind === 'world'; }).map(function (t) { return '<option value="t:' + esc(t.id) + '">' + esc(t.label) + '</option>'; }).join('') + '</optgroup>' + tagGroups(TAGS.filter(function (t) { return t.kind !== 'world' && (!Array.isArray(t.on) || t.on.indexOf('gallery') >= 0); })).map(function (g) { return '<optgroup label="' + esc(g.n) + '">' + g.l.map(function (t) { return '<option value="t:' + esc(t.id) + '">' + esc(t.label) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select>'; }
 function rGal() {
-  $('main').innerHTML = '<section class="card"><h2>GALLERY<em>Gallery</em></h2><div class="row2"><span class="hint">共 ' + GAL.length + ' 張。標上角色的圖會出現在角色頁輪播；標上世界觀或其他標籤，藝廊頁就能用標籤篩選；「搜尋關鍵字」不會顯示出來，只用來讓訪客搜尋。</span><span style="flex:1"></span><label class="btn up" style="padding:8px 16px">＋ 上傳圖片<input type="file" accept="image/*" multiple id="gup" hidden></label></div></section>' +
+  $('main').innerHTML = '<section class="card"><h2>GALLERY<em>Gallery</em></h2><div class="row2"><span class="hint">共 ' + GAL.length + ' 張。標上角色的圖會出現在角色頁輪播；標上世界觀或其他標籤，藝廊頁就能用標籤篩選；「搜尋關鍵字」不會顯示出來，只用來讓訪客搜尋。</span><span style="flex:1"></span><button class="ghost" type="button" id="gscrub" title="把舊圖片裡的 NovelAI 提示詞等隱藏資料拿掉（新上傳的圖會自動清除）">清除舊圖隱藏資料</button><label class="btn up" style="padding:8px 16px">＋ 上傳圖片<input type="file" accept="image/*" multiple id="gup" hidden></label></div></section>' +
     '<div class="gg">' + GAL.map(function (g, i) { return '<div class="gc"><img src="' + esc(g.src) + '" alt="" loading="lazy"><div class="bd"><input class="in" data-ga="' + i + '" maxlength="60" placeholder="圖片說明" value="' + esc(g.alt) + '"><input class="in" data-gk="' + i + '" maxlength="200" placeholder="搜尋關鍵字（用空格或逗號分隔）" value="' + esc(g.kw) + '" style="font-size:12.5px"><select class="in" data-gg="' + i + '" style="padding:6px 8px;font-size:12.5px"><option value="">性別：不設定</option><option value="m"' + (g.gender === 'm' ? ' selected' : '') + '>性別：男性</option><option value="f"' + (g.gender === 'f' ? ' selected' : '') + '>性別：女性</option><option value="n"' + (g.gender === 'n' ? ' selected' : '') + '>性別：無性別</option></select>' +
       '<div class="row2">' + gTags(g).map(function (t) { return '<button type="button" class="tagc" data-grm="' + i + ':' + t.k + ':' + esc(t.id) + '" title="移除這個標籤"><i style="background:' + esc(t.col) + '"></i>' + esc(t.label) + ' ×</button>'; }).join('') + '</div>' + addSel(i) +
       '<div class="tools"><button class="ghost" type="button" data-gm="' + i + ',-1">←</button><button class="ghost" type="button" data-gm="' + i + ',1">→</button><span style="flex:1"></span><button class="ghost danger" type="button" data-gd="' + i + '">刪除</button></div></div></div>'; }).join('') + '</div>';
@@ -391,6 +434,7 @@ M.addEventListener('click', async function (e) {
   if (b.id === 'wbulkb') { var add = $('wbulk').value.split(/\n+/).map(function (l) { l = l.trim(); if (!l) return null; var m = l.match(/^([^：:]{1,30})[：:]\s*(.+)$/); return m ? { name: m[1].trim(), text: m[2].trim().slice(0, 3000), date: '' } : { name: '', text: l.slice(0, 3000), date: '' }; }).filter(Boolean); if (!add.length) return; WALL.items = WALL.items.concat(add); mark(); rWall(); msg('加入了 ' + add.length + ' 則，記得按儲存。'); return; }
   if (d.wm) { var qw = d.wm.split(','), aw = +qw[0], cw = aw + (+qw[1]); if (cw < 0 || cw >= WALL.items.length) return; var xw = WALL.items[aw]; WALL.items[aw] = WALL.items[cw]; WALL.items[cw] = xw; mark(); rWall(); return; }
   if (d.wd != null) { WALL.items.splice(+d.wd, 1); mark(); rWall(); return; }
+  if (b.id === 'gscrub') { await scrubAll(b); return; }
   if (b.id === 'nadd') { NEWS.unshift({ id: 'n' + Date.now().toString(36), date: today(), cat: '公告', pin: false, title: '', body: '' }); mark(); rNews(); return; }
   if (d.nm) { var q = d.nm.split(','), a = +q[0], c = a + (+q[1]); if (c < 0 || c >= NEWS.length) return; var x = NEWS[a]; NEWS[a] = NEWS[c]; NEWS[c] = x; mark(); rNews(); return; }
   if (d.nd != null) { if (!(await ask('刪除這則 NEWS？', NEWS[+d.nd].title || '（未命名）', '刪除'))) return; NEWS.splice(+d.nd, 1); mark(); rNews(); return; }

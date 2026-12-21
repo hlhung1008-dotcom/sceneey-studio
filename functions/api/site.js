@@ -243,6 +243,22 @@ export const onRequest = wrap(async ({ request: req, env }) => {
     if (!title && !text && !src) return J({ error: "這個網站沒有提供預覽資料（可能要登入才看得到），可以自己填標題和圖片" }, 400);
     return J({ ok: true, data: { kind: "link", url: u, site, title, text, img: src, name: "", date: "" } });
   }
+  // one-time cleanup of images uploaded before metadata stripping: list them, then swap in cleaned bytes
+  if (b.action === "media_list") {
+    const r = await db.prepare("SELECT id, type, length(data) AS n FROM media ORDER BY ts").all();
+    return J({ ok: true, data: r.results || [] });
+  }
+  if (b.action === "media_replace") {
+    const id = String(b.id || ""), type = String(b.type || "");
+    if (!/^[a-z0-9]{6,40}$/.test(id)) return J({ error: "圖片編號不對" }, 400);
+    if (!/^image\/(webp|jpeg|png)$/.test(type)) return J({ error: "只能上傳圖片" }, 400);
+    const bin = Uint8Array.from(atob(String(b.data || "")), (c) => c.charCodeAt(0));
+    if (!bin.length || bin.length > 1900000) return J({ error: "圖片太大了（壓縮後要小於 1.9MB）" }, 400);
+    const r = await db.prepare("UPDATE media SET type = ?, data = ? WHERE id = ?").bind(type, bin, id).run();
+    if (!r.meta || !r.meta.changes) return J({ error: "找不到這張圖" }, 404);
+    try { await caches.default.delete(new Request(new URL(req.url).origin + "/api/media/" + id + "?v=2")); } catch (e) {}
+    return J({ ok: true });
+  }
   if (b.action === "upload") {
     const type = String(b.type || "");
     if (!/^image\/(webp|jpeg|png)$/.test(type)) return J({ error: "只能上傳圖片" }, 400);
