@@ -419,3 +419,10 @@
 419	See now
 420	The mountain god doesn't care for prayers. It wants only a price.
 421	Character Card
+422	Photo Studio
+423	Taolie – Photo Studio ver.
+424	Zed – Photo Studio ver.
+425	Xu Huan – Photo Studio ver.
+426	Hypocrite – Photo Studio ver.
+427	Emmett – Photo Studio ver.
+428	Claymore – Photo Studio ver.
