@@ -429,7 +429,10 @@
   "許歡 攝影棚ver": "Xu Huan – Photo Studio ver.",
   "偽善者 攝影棚ver": "Hypocrite – Photo Studio ver.",
   "埃米特 攝影棚ver": "Emmett – Photo Studio ver.",
-  "克萊莫 攝影棚ver": "Claymore – Photo Studio ver."
+  "克萊莫 攝影棚ver": "Claymore – Photo Studio ver.",
+  "許黎": "Xu Li",
+  "現代・攝影師": "Modern・Photographer",
+  "與其徹底腐爛，不如張開腿。": "Rather than rot away completely, better to spread your legs."
  },
  "patterns": {
   "找到 {0} 篇": "{0} found",
@@ -448,13 +451,13 @@
   "更多分類：{0}": "More filters: {0}"
  },
  "initials": {
+  "許": "X",
   "澤": "Z",
   "克": "C",
   "林": "L",
   "井": "J",
   "偽": "H",
   "濤": "T",
-  "許": "X",
   "明": "S",
   "第": "S",
   "蘇": "S",
